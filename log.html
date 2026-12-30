@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Internal verification log · Resources · Transfer to Two Others</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1100px}
+.wrap > * + *{margin-top:16px}
+h2{margin-top:26px;font-size:20px}
+.note{background:var(--amber-tint);border:1px solid var(--amber-line);border-radius:12px;padding:12px 16px;color:var(--ivory);font-size:14px}
+.scroll{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:980px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--glass-3);color:var(--ivory);font-weight:700}
+td a{word-break:break-all}
+.pend{color:var(--amber-2);font-weight:700}
+.ph label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}
+.ph input[type=checkbox]{width:18px;height:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+li{font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="saa-header"><div class="saa-brand"><img src="assets/logo-mark.webp" alt=""><span>SWIFT&nbsp;AI&nbsp;ACADEMY</span></div></div>
+  <h1>Internal verification log</h1>
+  <p class="subtitle">AAI-E-MC2-S03-RES01 · Resources · Transfer to Two Others · draft v0.1 · not for learners</p>
+  <div class="note"><b>Do not share with learners yet.</b> The brief says no link goes live until a person has opened it on a phone. All 11 were opened in a test browser set to a phone-sized screen. That is not a real phone. Tick each one below after you check it on yours.</div>
+
+  <h2>Inclusion rules used</h2>
+  <ul>
+    <li>Official or institutionally credible source first.</li>
+    <li>Free to open. Any sign-in is stated on the card.</li>
+    <li>Teaches framing, finding gaps, judging sources or carrying a method. No prompt lists or shortcuts.</li>
+    <li>Adds something the section does not already teach. No link repeats the Section 2.2 list.</li>
+    <li>Tagged by method skill, not by arena. None of them coaches a cold task.</li>
+    <li>Language: English only for this release. No Gujarati resource was added. Mapped criteria shown as a range only: <b id="pc"></b>.</li>
+  </ul>
+
+  <h2>Verification log</h2>
+  <div class="row"><button type="button" class="saa-btn-secondary" id="csv">Download CSV</button><span id="done" role="status"></span></div>
+  <div class="scroll"><table id="t"></table></div>
+
+  <h2>Left out, and why</h2>
+  <ul>
+    <li>CBSE Handbook for Students: the file is about 43 MB, too heavy for mobile data.</li>
+    <li>MIT Open Learning article on transfer, and the Hapgood post on SIFT: did not open in the test browser (one was refused, one showed a bot check).</li>
+    <li>Civic Online Reasoning lesson: needs an account and is written for teachers.</li>
+  </ul>
+
+  <h2>Open before launch</h2>
+  <ul>
+    <li>Open every link on a real phone. Note load time, text size and pop-ups. Tick the "Phone check" column.</li>
+    <li>Check captions on the video items: R07 and R08.</li>
+    <li>Confirm licences where the column says "Not confirmed": R03, R07, R08, R10, R11.</li>
+    <li>R01, R02, R04, R05, R06 and R09 are United States sources, and R02 and R03 are written for design or project teams. A content expert should confirm they suit ITI and first-year learners.</li>
+    <li>Sign-off: content expert, accessibility reviewer, production owner. Re-check all links by the review date.</li>
+  </ul>
+
+  <h2>Change log</h2>
+  <div class="scroll"><table style="min-width:0"><tr><th>Version</th><th>Date</th><th>Change</th></tr>
+  <tr><td>v0.1</td><td id="dt"></td><td>First draft. 11 English resources on framing, gaps, sources and transfer.</td></tr></table></div>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var R=window.RES, KEY='aai_res03_phone';
+  var ph={}; try{ph=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  document.getElementById('pc').textContent=R.pc;
+  document.getElementById('dt').textContent=R.checked;
+  var h='<tr><th>ID</th><th>Title</th><th>Provider</th><th>Link</th><th>Language</th><th>Format</th><th>Level</th><th>Est. time</th><th>Access and licence</th><th>Why included</th><th>Date checked</th><th>Check method and notes</th><th>Phone check</th></tr>';
+  R.items.forEach(function(i){
+    h+='<tr><td>'+i.id+'</td><td>'+esc(i.title)+'</td><td>'+esc(i.provider)+'</td><td><a href="'+esc(i.url)+'" target="_blank" rel="noopener noreferrer">'+esc(i.url)+'</a></td><td>English</td><td>'+esc(i.format)+'</td><td>'+esc(i.level)+'</td><td>'+esc(i.time)+'</td><td>'+esc(i.access)+' Licence: '+esc(i.licence)+'</td><td>'+esc(i.why+' '+i.add)+'</td><td>'+R.checked+'</td><td>'+esc(i.note)+'</td><td class="ph"><label><input type="checkbox" data-id="'+i.id+'"'+(ph[i.id]?' checked':'')+'><span></span></label></td></tr>';
+  });
+  document.getElementById('t').innerHTML=h;
+  function draw(){
+    var n=0;
+    R.items.forEach(function(i){
+      var box=document.querySelector('input[data-id="'+i.id+'"]'), s=box.nextElementSibling;
+      s.textContent=ph[i.id]?'Done '+ph[i.id]:'Pending'; s.className=ph[i.id]?'':'pend'; if(ph[i.id])n++;
+    });
+    document.getElementById('done').textContent=n+' of '+R.items.length+' checked on a phone. Ticks stay on this device only.';
+  }
+  document.getElementById('t').addEventListener('change',function(e){
+    var id=e.target.getAttribute('data-id'); if(!id)return;
+    if(e.target.checked)ph[id]=new Date().toISOString().slice(0,10); else delete ph[id];
+    try{localStorage.setItem(KEY,JSON.stringify(ph))}catch(err){}
+    draw();
+  });
+  draw();
+  function q(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+  document.getElementById('csv').onclick=function(){
+    var head=['id','title','provider','url','language','format','level','estimated_time','data_use','access','licence','why_included','what_it_adds','method_skills','date_checked','review_by','notes','phone_check'];
+    var rows=R.items.map(function(i){return [i.id,i.title,i.provider,i.url,'English',i.format,i.level,i.time,i.data,i.access,i.licence,i.why,i.add,i.focus.join('|'),R.checked,R.review,i.note,ph[i.id]?'done '+ph[i.id]:'pending'].map(q).join(',')});
+    var b=new Blob(['﻿'+[head.join(',')].concat(rows).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='resources-transfer-verification-log.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  };
+})();
+</script>
+</body>
+</html>
